@@ -377,6 +377,77 @@
   .big-replay svg.ic{width:26px;height:26px}
   .big-listen svg.ic{width:44px;height:44px}
 
+  /* ---------- spelling practice ---------- */
+  .spell-card{padding:20px 18px}
+  .spell-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .spell-head h2{font-size:1.12rem;margin:0}
+  .spell-attempts{margin-left:auto;font-size:.85rem;font-weight:900;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:5px 12px}
+  .spell-desc{color:var(--muted);font-size:.92rem;line-height:1.6;margin:0 0 14px}
+  .spell-blanks{
+    background:var(--card2);border:1.5px solid var(--line);border-radius:16px;
+    padding:18px 12px 14px;text-align:center;line-height:2.1;margin-bottom:14px;
+  }
+  .spell-word{display:inline-block;white-space:nowrap;margin:0 9px;vertical-align:top}
+  .spell-slot{
+    display:inline-block;min-width:1.05em;margin:0 2px;text-align:center;
+    font-size:clamp(1.35rem,6vw,1.8rem);font-weight:900;line-height:1.25;
+    border-bottom:3.5px solid var(--teal);color:var(--ink);min-height:1.25em;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  .spell-slot.empty{color:transparent}
+  .spell-punct{
+    display:inline-block;font-size:clamp(1.35rem,6vw,1.8rem);font-weight:900;
+    line-height:1.25;color:var(--muted);margin:0 1px;
+  }
+  .spell-input{
+    width:100%;border:2px solid var(--teal);border-radius:16px;background:var(--card);
+    color:var(--ink);padding:16px;font-size:1.3rem;font-weight:700;font-family:inherit;
+    text-align:center;letter-spacing:.03em;
+  }
+  .spell-input::placeholder{color:var(--muted);opacity:.7;font-weight:500;font-size:1.05rem}
+  .spell-input:disabled{opacity:.65;border-color:var(--green)}
+  .spell-actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+  .spell-actions button{
+    flex:1;min-width:130px;border-radius:15px;font-weight:900;font-size:1.08rem;padding:16px 10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .spell-listen{border:2px solid var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){.spell-listen{color:var(--teal)}}
+  .spell-check{border:0;color:#fff;background:linear-gradient(135deg,var(--coral),#c94a2e);box-shadow:0 8px 20px rgba(232,93,61,.35)}
+  .spell-feedback{margin-top:14px;border-radius:16px;padding:16px 14px;text-align:center}
+  .spell-feedback.good{background:var(--green-soft)}
+  .spell-feedback.bad{background:var(--red-soft)}
+  .spell-msg{font-size:1.12rem;font-weight:900;line-height:1.55;margin-bottom:10px}
+  .spell-feedback.good .spell-msg{color:var(--green)}
+  .spell-feedback.bad .spell-msg{color:var(--red)}
+  .spell-letters{line-height:2}
+  .spell-letter{
+    display:inline-block;min-width:1.15em;margin:2px;padding:2px 3px;border-radius:8px;
+    font-size:clamp(1.25rem,5.5vw,1.65rem);font-weight:900;line-height:1.3;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  .spell-letter.ok{background:var(--green);color:#fff}
+  .spell-letter.wrong{background:var(--red);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .spell-letter.ok{color:#0d2b1c}.spell-letter.wrong{color:#3a1010}
+  }
+  .spell-correct-line{margin-top:10px;font-size:1.05rem;font-weight:800;line-height:1.6;word-break:break-word}
+  .spell-yours{margin-top:4px;color:var(--muted);font-size:.95rem;line-height:1.6;word-break:break-word}
+  .spell-next-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+  .spell-next-actions button{flex:1;min-width:140px;border-radius:15px;font-weight:900;font-size:1.08rem;padding:16px 10px}
+  .spell-retry{border:2px solid var(--teal);background:var(--card);color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){.spell-retry{color:var(--teal)}}
+  .spell-go{border:0;color:#fff;background:linear-gradient(135deg,#1d9d6c,#14714d);box-shadow:0 8px 20px rgba(20,140,90,.35)}
+  .spell-skip{
+    width:100%;margin-top:10px;border:0;background:none;color:var(--muted);
+    font-weight:800;font-size:.95rem;padding:10px;text-decoration:underline;text-underline-offset:3px;
+  }
+  body.typing .primary-bar{display:none}
+  .spell-slot.hinted{color:var(--amber);border-bottom-color:var(--amber)}
+  .spell-letter.miss{background:var(--card);color:var(--red);border:2px dashed var(--red)}
+  .spell-hint-btn{border:2px solid var(--amber);background:var(--amber-soft);color:var(--amber)}
+  .spell-giveup{border:1.5px solid var(--line);background:var(--card);color:var(--red)}
+  .spell-rule{color:var(--muted);font-size:.88rem;line-height:1.6;margin:12px 2px 0;text-align:center}
   /* login + donation (merged, styled to match) */
   .login-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:2px 4px 10px}
   .login-bar .user-name{color:var(--muted);font-size:.9rem;font-weight:700}
@@ -488,7 +559,7 @@
       <div class="setting">
         <div class="txt">
           <div class="t">英文停頓 <span class="tag-new">新功能</span></div>
-          <div class="d">揀「多」停得最耐、讀得最慢。</div>
+          <div class="d">英文句子同段落會拆做短段逐段讀，中間停一停，唔會一口氣用正宗英文讀晒成段，小朋友先跟得上。揀「多」停得最耐、讀得最慢。</div>
         </div>
         <div class="seg3" role="group" aria-label="英文停頓多少">
           <button type="button" data-enpause="少" aria-pressed="false" aria-label="英文停頓少">少</button>
@@ -503,6 +574,14 @@
           <div class="d">第一遍先聽全句，再逐段讀俾小朋友寫；最後一遍讀返全句檢查。跟返學校老師默句子嘅讀法。</div>
         </div>
         <button type="button" class="switch" id="opt-en-whole" role="switch" aria-checked="true" aria-label="英文先讀全句再逐段讀"></button>
+      </div>
+
+      <div class="setting">
+        <div class="txt">
+          <div class="t">英文串字練習 <span class="tag-new">新功能</span></div>
+          <div class="d">溫書嗰陣最啱：讀一次，底線 _ _ _ _ 顯示有幾多個字母，小朋友打返個英文詞或者句子出嚟，撳「檢查」即刻逐個字母話佢知邊啲啱、邊啲錯。串字期間唔可以偷看，唔識有三級提示（第一個字母 → 母音 → 逐個字母讀）；錯兩次或者放棄先顯示答案，嗰題會再出多次。默書模式都可以用，提示會計數。</div>
+        </div>
+        <button type="button" class="switch" id="opt-spell" role="switch" aria-checked="true" aria-label="英文串字練習"></button>
       </div>
 
       <button type="button" class="try-btn" id="try-voice" aria-label="試聽讀音">
@@ -605,6 +684,43 @@
 
     </div>
 
+    <div class="card spell-card hidden" id="spell-card" aria-label="英文串字練習">
+      <div class="spell-head">
+        <h2>串字練習</h2>
+        <span class="badge">聽一次，打返出嚟</span>
+        <span class="spell-attempts hidden" id="spell-attempts"></span>
+      </div>
+      <p class="spell-desc">底線有幾多格，就有幾多個字母；空格同標點已經俾咗你。唔使理大細楷，打完撳「檢查串字」。</p>
+      <div class="spell-blanks" id="spell-blanks" aria-label="字母格仔提示"></div>
+      <label for="spell-input" class="hidden">輸入你聽到嘅英文</label>
+      <input type="text" class="spell-input" id="spell-input" placeholder="喺度打英文…"
+        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        inputmode="text" enterkeyhint="done" lang="en" aria-label="輸入你聽到嘅英文">
+      <div class="spell-actions">
+        <button type="button" class="spell-listen" id="spell-listen-btn" aria-label="讀一次呢題英文">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          讀一次
+        </button>
+        <button type="button" class="spell-check" id="spell-check-btn" aria-label="檢查串字啱唔啱">檢查串字 ✓</button>
+      </div>
+      <div class="spell-feedback hidden" id="spell-feedback" aria-live="polite">
+        <div class="spell-msg" id="spell-msg"></div>
+        <div class="spell-letters" id="spell-letters" aria-label="逐個字母回饋，綠色啱，紅色錯"></div>
+        <div class="spell-correct-line" id="spell-correct-line"></div>
+        <div class="spell-yours" id="spell-yours"></div>
+        <div class="spell-next-actions">
+          <button type="button" class="spell-retry hidden" id="spell-retry-btn" aria-label="再試一次串呢題">再試一次</button>
+          <button type="button" class="spell-go hidden" id="spell-next-btn" aria-label="去下一題">下一題 →</button>
+        </div>
+      </div>
+      <div class="spell-actions" id="spell-help-actions">
+        <button type="button" class="spell-hint-btn" id="spell-hint-btn" aria-label="攞提示">提示 0/3</button>
+        <button type="button" class="spell-giveup" id="spell-giveup-btn" aria-label="放棄，睇答案">放棄睇答案</button>
+      </div>
+      <p class="spell-rule" id="spell-rule">串字練習期間唔可以偷看答案。唔識可以逐級攞提示，提示次數會記錄；錯兩次或者放棄，先會顯示正確串法，嗰題會計錯，之後會再出多次俾你練。</p>
+      <button type="button" class="spell-skip" id="spell-skip-btn" aria-label="跳過呢題串字練習">跳過呢題</button>
+    </div>
+
     <div class="card peek-card">
       <button type="button" class="peek-btn" id="peek-btn" aria-label="按住偷看答案，放手即刻遮返">
         <div class="peek-word" id="peek-word">？？</div>
@@ -613,7 +729,10 @@
           唔記得可以按住偷看一下，放手即刻遮返
         </div>
       </button>
-      <div class="jump-row" id="jump-row" aria-label="跳去指定題目"></div>
+    </div>
+
+    <div class="card" style="padding:14px 18px" aria-label="跳去指定題目">
+      <div class="jump-row" style="margin-top:0" id="jump-row" aria-label="跳去指定題目"></div>
     </div>
 
     <div class="secondary-controls">
@@ -664,7 +783,7 @@
   </section>
 
   <footer class="app-footer">
-    <p>試用版本 v2.0 | <a href="https://docs.google.com/forms/d/e/1FAIpQLScgbfDioA7kNQHkHKuJdg7WGaI4ExPmQ4bqwfR6e4WT6nBrNQ/viewform?usp=publish-editor" target="_blank" rel="noopener">📝 請填 Google Form 傳達意見回饋</a></p>
+    <p>試用版本 v3.0 | <a href="https://docs.google.com/forms/d/e/1FAIpQLScgbfDioA7kNQHkHKuJdg7WGaI4ExPmQ4bqwfR6e4WT6nBrNQ/viewform?usp=publish-editor" target="_blank" rel="noopener">📝 請填 Google Form 傳達意見回饋</a></p>
   </footer>
 </div>
 
@@ -710,7 +829,7 @@
   var storedSettings = store.get("settings", null);
   var settings = Object.assign(
     { lang:"zh", shuffle:false, repeat:2, auto:false, pause:10, speed:0.8, punc:true,
-      mode:"dict", enPause:"多", enWhole:true, v:2 },
+      mode:"dict", enPause:"多", enWhole:true, spell:true, v:2 },
     storedSettings || {}
   );
   if (!storedSettings || storedSettings.v !== 2){
@@ -791,10 +910,10 @@
     }
     return t;
   }
-  function speakOnce(text, lang){
+  function speakOnce(text, lang, raw){
     return new Promise(function(resolve){
       if (!("speechSynthesis" in window)){ resolve(); return; }
-      var u = new SpeechSynthesisUtterance(spokenText(text, lang));
+      var u = new SpeechSynthesisUtterance(raw ? text : spokenText(text, lang));
       var voice = pickVoice(lang);
       if (voice){ u.voice = voice; u.lang = voice.lang; }
       else { u.lang = (lang === "zh") ? "yue-HK" : "en-GB"; }
@@ -970,7 +1089,7 @@
     $("mode-dict").setAttribute("aria-pressed", mode === "dict" ? "true" : "false");
     $("mode-revise").setAttribute("aria-pressed", mode === "revise" ? "true" : "false");
     $("mode-note").textContent = mode === "revise"
-      ? "溫書模式：小朋友可以自由按住睇答案，記住再放手默一次，唔計偷看次數。自律嘅小朋友可以自己同自己默。"
+      ? "溫書模式：小朋友可以自由按住睇答案，記住再放手默一次，唔計偷看次數。英文仲有串字練習：讀一次，望住底線格仔打返個字出嚟，即刻知邊啲字母串錯。自律嘅小朋友可以自己同自己默。"
       : "默書模式：答案遮住，偷看會記錄次數，批改嗰陣家長睇得到邊題偷看過。";
     $("start-label").textContent = mode === "revise" ? "開始溫書" : "開始默書";
   }
@@ -990,6 +1109,7 @@
   });
 
   bindSwitch("opt-shuffle", "shuffle", updateCount);
+  bindSwitch("opt-spell", "spell");
   bindSwitch("opt-en-whole", "enWhole");
   bindSwitch("opt-auto", "auto", syncPauseDim);
   bindSwitch("opt-punc", "punc");
@@ -1166,7 +1286,10 @@
 
   function startSession(rawItems){
     var items = rawItems.map(function(it){
-      return { text:it.text, lang:it.lang, peek:0 };
+      return { text:it.text, lang:it.lang, peek:0,
+               spellAttempts:0, spellWrongAttempts:0, spellSolved:false, spellWrong:false,
+               spellCountedWrong:false, spellInput:"", spellFeedback:"",
+               hintLevel:0, hintsUsed:0, retryQueued:false, requeueDepth:0, isRetry:false };
     });
     if (settings.shuffle && items.length > 1) items = shuffledCopy(items);
     session = { items:items, index:0, shuffled:settings.shuffle, mode:settings.mode,
@@ -1201,19 +1324,31 @@
       s.className = "badge" + (cls ? " " + cls : ""); s.textContent = txt;
       box.appendChild(s);
     }
-    if (session.mode === "revise") badge("溫書模式 · 自由偷看", "amber");
+    if (session.mode === "revise")
+      badge(settings.spell && session.items.some(function(it){ return it.lang === "en"; })
+        ? "溫書模式 · 串字唔俾偷看" : "溫書模式 · 自由偷看", "amber");
     else badge("默書模式");
     if (session.shuffled) badge("已打亂次序", "coral");
     badge("每題讀 " + settings.repeat + " 次");
     if (session.items.some(function(it){ return it.lang === "en"; }))
       badge("英文停頓：" + settings.enPause);
+    if (settings.spell && session.items.some(function(it){ return it.lang === "en"; }))
+      badge("英文串字練習", "coral");
     if (settings.auto) badge("自動下一題 · 寫 " + settings.pause + " 秒");
     else badge("家長撳「下一題」", "amber");
     if (wakeLock) badge("螢幕保持亮住");
   }
 
-  function maskedHint(text){
-    // underscores hint at length without revealing the answer
+  function maskedHint(text, lang){
+    // underscores hint at length without revealing the answer;
+    // English: one spaced "_" per letter, spaces/punctuation shown
+    if (lang === "en"){
+      return text.split(" ").map(function(word){
+        return word.split("").map(function(c){
+          return /[A-Za-z0-9]/.test(c) ? "_" : c;
+        }).join(" ");
+      }).join("   ");
+    }
     return text.split("").map(function(c){
       return /[\s，。、？！：,.?!:]/.test(c) ? c : "＿";
     }).join("");
@@ -1231,7 +1366,7 @@
     var showPeeks = session.mode !== "revise" && peeks > 0;
     pt.textContent = showPeeks ? "已偷看 " + peeks + " 次" : "";
     pt.classList.toggle("hidden", !showPeeks);
-    $("peek-word").textContent = maskedHint(item.text);
+    $("peek-word").textContent = maskedHint(item.text, item.lang);
     $("peek-btn").classList.remove("revealed");
     $("peek-hint").lastChild.textContent = session.mode === "revise"
       ? "溫書：按住睇答案，記住再放手默一次"
@@ -1252,6 +1387,7 @@
       b.addEventListener("click", function(){ goToQuestion(i, true); });
       jump.appendChild(b);
     });
+    renderSpelling();
   }
 
   function setStatus(msg){ $("listen-status").textContent = msg; }
@@ -1310,9 +1446,13 @@
       $("listen-btn").classList.remove("speaking");
       $("listen-label").textContent = "再讀一次";
       if (!settings.auto || paused){
-        setStatus(isLast
-          ? "最後一題讀完，寫完撳下面大掣去批改"
-          : "寫完，家長撳下面大掣「下一題」；聽唔清撳「重讀呢題」");
+        if (spellActive(item)){
+          setStatus("聽完喇，望住底線格仔，喺下面打英文串字；聽唔清撳「讀一次」");
+        } else {
+          setStatus(isLast
+            ? "最後一題讀完，寫完撳下面大掣去批改"
+            : "寫完，家長撳下面大掣「下一題」；聽唔清撳「重讀呢題」");
+        }
         return;
       }
       runCountdown(token, isLast);
@@ -1373,6 +1513,362 @@
   });
   $("finish-btn").addEventListener("click", finishToMarking);
 
+
+  /* ---------------- English spelling practice ----------------
+     No peeking while spelling: underscore blanks only, then a hint
+     ladder (1 first letters, 2 vowels, 3 letters read aloud slowly).
+     Full answer only after 2 wrong attempts or giving up; that
+     question counts as wrong, joins the wrong bank, and is queued
+     again later in the session. Hints are tracked in both modes. */
+  function spellActive(item){
+    return !!(settings.spell && item && item.lang === "en" && /[A-Za-z]/.test(item.text));
+  }
+  function lettersOf(text){ return text.match(/[A-Za-z0-9]/g) || []; }
+  function hintRevealed(item){
+    // set of global letter indexes revealed by current hint level
+    var revealed = {}, idx = 0;
+    item.text.split(/\s+/).forEach(function(word){
+      var letters = lettersOf(word);
+      letters.forEach(function(c, i){
+        if (item.hintLevel >= 1 && i === 0) revealed[idx] = true;
+        if (item.hintLevel >= 2 && /[aeiouAEIOU]/.test(c)) revealed[idx] = true;
+        idx++;
+      });
+    });
+    return revealed;
+  }
+  function renderBlanks(item){
+    var box = $("spell-blanks"); box.innerHTML = "";
+    var typed = lettersOf($("spell-input").value);
+    var revealed = hintRevealed(item);
+    var idx = 0;
+    item.text.split(/\s+/).forEach(function(word){
+      var w = document.createElement("span"); w.className = "spell-word";
+      word.split("").forEach(function(c){
+        if (/[A-Za-z0-9]/.test(c)){
+          var slot = document.createElement("span");
+          slot.className = "spell-slot";
+          if (typed[idx] !== undefined){
+            slot.textContent = typed[idx];
+          } else if (revealed[idx]){
+            slot.textContent = c; slot.classList.add("hinted");
+          } else {
+            slot.textContent = "_"; slot.classList.add("empty");
+          }
+          idx++;
+          w.appendChild(slot);
+        } else {
+          var punct = document.createElement("span");
+          punct.className = "spell-punct"; punct.textContent = c;
+          w.appendChild(punct);
+        }
+      });
+      box.appendChild(w);
+    });
+  }
+  function hintBtnLabel(item){
+    if (item.hintLevel === 0) return "提示 0/3 · 第一個字母";
+    if (item.hintLevel === 1) return "提示 1/3 · 顯示母音";
+    if (item.hintLevel === 2) return "提示 2/3 · 逐個字母讀";
+    return "提示 3/3 · 再聽字母";
+  }
+  function renderSpelling(){
+    var item = session.items[session.index];
+    var active = spellActive(item);
+    $("spell-card").classList.toggle("hidden", !active);
+    // press-hold peek is only for non-spelling dictation
+    var peekCard = document.querySelector(".peek-card");
+    if (peekCard) peekCard.classList.toggle("hidden", active);
+    if (!active) return;
+    var input = $("spell-input");
+    input.value = item.spellInput || "";
+    input.disabled = item.spellSolved;
+    var att = $("spell-attempts");
+    var bits = [];
+    if (item.isRetry) bits.push("重練題");
+    if (item.spellAttempts) bits.push("已試 " + item.spellAttempts + " 次");
+    if (item.hintsUsed) bits.push("用咗 " + item.hintsUsed + " 次提示");
+    att.textContent = bits.join(" · ");
+    att.classList.toggle("hidden", bits.length === 0);
+    $("spell-hint-btn").textContent = hintBtnLabel(item);
+    $("spell-hint-btn").setAttribute("aria-label",
+      "攞提示，而家第 " + item.hintLevel + " 級，共三級");
+    var give = $("spell-giveup-btn");
+    give.textContent = "放棄睇答案"; give.dataset.armed = "";
+    give.classList.toggle("hidden", item.spellSolved || item.spellCountedWrong);
+    $("spell-help-actions").classList.toggle("hidden", item.spellSolved);
+    $("spell-rule").textContent = session.mode === "revise"
+      ? "溫書模式：提示任用，但會記錄次數。串字期間唔可以偷看答案；錯兩次或者放棄，先顯示正確串法，嗰題會入錯題庫，之後再出多次俾你練。"
+      : "默書模式：串字期間唔可以偷看答案，提示會記錄次數。錯兩次或者放棄，先顯示正確串法，嗰題會計錯，之後再出多次俾你練。";
+    renderBlanks(item);
+    if (item.spellFeedback) showSpellFeedback(item, item.spellFeedback);
+    else $("spell-feedback").classList.add("hidden");
+  }
+  function addToWrongBank(item){
+    var k = bankKey(item), found = false;
+    wrongBank.forEach(function(w){ if (bankKey(w) === k) found = true; });
+    if (!found){ wrongBank.push({ text:item.text, lang:item.lang }); saveBank(); renderBank(); }
+  }
+  function queueRetryLater(item){
+    if (item.retryQueued || item.requeueDepth >= 2) return;
+    item.retryQueued = true;
+    session.items.push({ text:item.text, lang:item.lang, peek:0,
+      spellAttempts:0, spellWrongAttempts:0, spellSolved:false, spellWrong:false,
+      spellCountedWrong:false, spellInput:"", spellFeedback:"",
+      hintLevel:0, hintsUsed:0, retryQueued:false,
+      requeueDepth:item.requeueDepth + 1, isRetry:true });
+    session.marks.push(null);
+    $("progress-text").textContent = "第 " + (session.index+1) + " / " + session.items.length + " 題";
+    $("next-label").textContent = "下一題";
+    var jump = $("jump-row"); jump.innerHTML = "";
+    session.items.forEach(function(_, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = i+1;
+      b.setAttribute("aria-label", "跳去第 " + (i+1) + " 題");
+      if (i === session.index) b.className = "current";
+      else if (i < session.index) b.className = "done";
+      b.addEventListener("click", function(){ goToQuestion(i, true); });
+      jump.appendChild(b);
+    });
+  }
+  function spellCompare(item){
+    var target = lettersOf(item.text), typed = lettersOf($("spell-input").value);
+    var correct = 0;
+    target.forEach(function(c, i){
+      if (typed[i] !== undefined && typed[i].toLowerCase() === c.toLowerCase()) correct++;
+    });
+    return { target:target, typed:typed, correct:correct,
+             allCorrect: typed.length === target.length && correct === target.length };
+  }
+  function showSpellFeedback(item, kind){
+    // kind: "solved" | "wrong1" (answer hidden) | "revealed" (answer shown)
+    var cmp = spellCompare(item);
+    var box = $("spell-feedback");
+    box.classList.remove("hidden", "good", "bad");
+    box.classList.add(kind === "solved" ? "good" : "bad");
+    var msg = $("spell-msg");
+    if (kind === "solved"){
+      msg.textContent = item.spellCountedWrong
+        ? "今次串啱喇！不過呢題之前錯過，之後會再出一次，睇下你記唔記得。"
+        : item.spellAttempts <= 1 && item.hintsUsed === 0
+          ? "一次就串啱晒，好犀利！"
+          : "串啱晒，好叻！試咗 " + item.spellAttempts + " 次" +
+            (item.hintsUsed ? "，用咗 " + item.hintsUsed + " 次提示" : "") + "。";
+    } else if (kind === "wrong1"){
+      var ratio = cmp.target.length ? cmp.correct / cmp.target.length : 0;
+      msg.textContent = (ratio >= 0.7
+        ? "好接近！綠色字母啱咗，紅色嗰啲再諗諗。"
+        : "唔緊要，綠色字母啱咗，紅色嗰啲唔啱或者未打。") +
+        "正確串法未顯示住，仲有一次機會，再試多次先。";
+    } else {
+      msg.textContent = "正確串法喺下面，睇清楚記住佢。呢題會計錯、入錯題庫，之後會再出多次俾你練。";
+    }
+    // letter-by-letter: solved/revealed show correct letters coloured;
+    // wrong1 shows the child's own letters so the answer stays hidden
+    var lettersBox = $("spell-letters"); lettersBox.innerHTML = "";
+    var idx = 0;
+    item.text.split(/\s+/).forEach(function(word){
+      var w = document.createElement("span"); w.className = "spell-word";
+      word.split("").forEach(function(c){
+        if (/[A-Za-z0-9]/.test(c)){
+          var typedC = cmp.typed[idx];
+          var ok = typedC !== undefined && typedC.toLowerCase() === c.toLowerCase();
+          var chip = document.createElement("span");
+          if (kind === "wrong1"){
+            chip.className = "spell-letter " + (ok ? "ok" : "miss");
+            chip.textContent = typedC !== undefined ? typedC : "_";
+          } else {
+            chip.className = "spell-letter " + (ok ? "ok" : "wrong");
+            chip.textContent = c;
+          }
+          idx++;
+          w.appendChild(chip);
+        } else {
+          var punct = document.createElement("span");
+          punct.className = "spell-punct"; punct.textContent = c;
+          w.appendChild(punct);
+        }
+      });
+      lettersBox.appendChild(w);
+    });
+    $("spell-correct-line").textContent = kind === "wrong1"
+      ? "" : "正確串法：" + item.text;
+    var yours = $("spell-input").value.trim();
+    var extra = cmp.typed.length - cmp.target.length;
+    $("spell-yours").textContent =
+      (yours ? "你打咗：" + yours : "") +
+      (extra > 0 ? "（多咗 " + extra + " 個字母）" : "") +
+      (kind !== "solved" && item.hintsUsed ? " · 已用 " + item.hintsUsed + " 次提示" : "");
+    $("spell-retry-btn").classList.toggle("hidden", kind === "solved");
+    $("spell-retry-btn").textContent = kind === "revealed" ? "而家即刻再試一次" : "再試一次";
+    var next = $("spell-next-btn");
+    var isLastQ = session.index >= session.items.length - 1;
+    next.textContent = isLastQ ? "默完，去批改 →" : "下一題 →";
+    next.classList.toggle("hidden", kind === "wrong1");
+    var att = $("spell-attempts");
+    att.textContent = (item.isRetry ? "重練題 · " : "") +
+      "已試 " + item.spellAttempts + " 次" +
+      (item.hintsUsed ? " · 用咗 " + item.hintsUsed + " 次提示" : "");
+    att.classList.remove("hidden");
+  }
+  function checkSpelling(){
+    if (!session) return;
+    var item = session.items[session.index];
+    if (!spellActive(item) || item.spellSolved) return;
+    var input = $("spell-input");
+    if (!lettersOf(input.value).length){
+      $("spell-feedback").classList.remove("hidden", "good");
+      $("spell-feedback").classList.add("bad");
+      $("spell-msg").textContent = "未打字呀。聽一次，望住底線格仔，打返你聽到嘅英文出嚟先。";
+      $("spell-letters").innerHTML = "";
+      $("spell-correct-line").textContent = "";
+      $("spell-yours").textContent = "";
+      $("spell-retry-btn").classList.add("hidden");
+      $("spell-next-btn").classList.add("hidden");
+      input.focus();
+      return;
+    }
+    item.spellInput = input.value;
+    item.spellAttempts++;
+    var cmp = spellCompare(item);
+    if (cmp.allCorrect){
+      item.spellSolved = true;
+      item.spellFeedback = "solved";
+      input.disabled = true;
+      $("spell-help-actions").classList.add("hidden");
+      document.body.classList.remove("typing");
+      showSpellFeedback(item, "solved");
+      renderBlanks(item);
+      return;
+    }
+    item.spellWrong = true;
+    item.spellWrongAttempts++;
+    addToWrongBank(item);
+    if (item.spellWrongAttempts >= 2 || item.spellCountedWrong){
+      if (!item.spellCountedWrong){
+        item.spellCountedWrong = true;
+        queueRetryLater(item);
+      }
+      item.spellFeedback = "revealed";
+      showSpellFeedback(item, "revealed");
+    } else {
+      item.spellFeedback = "wrong1";
+      showSpellFeedback(item, "wrong1");
+    }
+    $("spell-giveup-btn").classList.toggle("hidden", item.spellCountedWrong);
+  }
+  function spellAdvance(){
+    document.body.classList.remove("typing");
+    if (session.index >= session.items.length - 1) finishToMarking();
+    else goToQuestion(session.index + 1, true);
+  }
+  $("spell-input").addEventListener("input", function(){
+    if (!session) return;
+    var item = session.items[session.index];
+    item.spellInput = this.value;
+    renderBlanks(item);
+  });
+  $("spell-input").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); checkSpelling(); }
+  });
+  $("spell-input").addEventListener("focus", function(){
+    document.body.classList.add("typing");
+    var el = this;
+    setTimeout(function(){ el.scrollIntoView({ behavior:"smooth", block:"center" }); }, 250);
+  });
+  $("spell-input").addEventListener("blur", function(){
+    setTimeout(function(){ document.body.classList.remove("typing"); }, 150);
+  });
+  $("spell-check-btn").addEventListener("click", checkSpelling);
+  $("spell-listen-btn").addEventListener("click", function(){
+    if (!session) return;
+    var item = session.items[session.index];
+    stopSpeaking();
+    var token = playToken;
+    setStatus("讀一次，留心聽，之後打返出嚟");
+    speakOnce(item.text, item.lang).then(function(){
+      if (token !== playToken) return;
+      setStatus("聽完喇，望住底線格仔打英文");
+      $("spell-input").focus();
+    });
+  });
+  $("spell-hint-btn").addEventListener("click", function(){
+    if (!session) return;
+    var item = session.items[session.index];
+    if (!spellActive(item) || item.spellSolved) return;
+    item.hintsUsed++;
+    if (item.hintLevel < 3) item.hintLevel++;
+    $("spell-hint-btn").textContent = hintBtnLabel(item);
+    $("spell-hint-btn").setAttribute("aria-label",
+      "攞提示，而家第 " + item.hintLevel + " 級，共三級");
+    renderBlanks(item);
+    var att = $("spell-attempts");
+    att.textContent = (item.isRetry ? "重練題 · " : "") +
+      (item.spellAttempts ? "已試 " + item.spellAttempts + " 次 · " : "") +
+      "用咗 " + item.hintsUsed + " 次提示";
+    att.classList.remove("hidden");
+    if (item.hintLevel === 1) setStatus("提示：每個詞嘅第一個字母已經顯示咗");
+    else if (item.hintLevel === 2) setStatus("提示：母音 a e i o u 已經顯示咗");
+    else {
+      // level 3: spell it aloud letter by letter, slowly, word by word
+      stopSpeaking();
+      var token = playToken;
+      setStatus("逐個字母讀俾你聽，留心記住");
+      var chain = Promise.resolve(true);
+      item.text.split(/\s+/).forEach(function(word){
+        var letters = lettersOf(word);
+        if (!letters.length) return;
+        chain = chain.then(function(alive){
+          if (!alive || token !== playToken) return false;
+          return speakOnce(letters.join(", "), "en", true).then(function(){
+            return token === playToken ? wait(650, token) : false;
+          });
+        });
+      });
+      chain.then(function(alive){
+        if (!alive || token !== playToken) return;
+        setStatus("聽完逐個字母喇，打返出嚟試下");
+        $("spell-input").focus();
+      });
+    }
+  });
+  $("spell-giveup-btn").addEventListener("click", function(){
+    if (!session) return;
+    var item = session.items[session.index];
+    if (!spellActive(item) || item.spellSolved || item.spellCountedWrong) return;
+    if (this.dataset.armed !== "1"){
+      this.dataset.armed = "1";
+      this.textContent = "真係放棄？呢題會計錯，再撳一次睇答案";
+      var btn = this;
+      setTimeout(function(){
+        if (btn.dataset.armed === "1"){ btn.dataset.armed = ""; btn.textContent = "放棄睇答案"; }
+      }, 3500);
+      return;
+    }
+    this.dataset.armed = "";
+    item.spellInput = $("spell-input").value;
+    item.spellWrong = true;
+    item.spellCountedWrong = true;
+    addToWrongBank(item);
+    queueRetryLater(item);
+    item.spellFeedback = "revealed";
+    showSpellFeedback(item, "revealed");
+    this.classList.add("hidden");
+  });
+  $("spell-retry-btn").addEventListener("click", function(){
+    if (!session) return;
+    var item = session.items[session.index];
+    item.spellInput = "";
+    item.spellFeedback = "";
+    var input = $("spell-input");
+    input.value = ""; input.disabled = false;
+    $("spell-feedback").classList.add("hidden");
+    renderBlanks(item);
+    input.focus();
+  });
+  $("spell-next-btn").addEventListener("click", spellAdvance);
+  $("spell-skip-btn").addEventListener("click", spellAdvance);
+
   /* peek: press and hold */
   var peekBtn = $("peek-btn"), peeking = false;
   function peekStart(e){
@@ -1397,7 +1893,7 @@
     if (!peeking || !session) return;
     peeking = false;
     var item = session.items[session.index];
-    $("peek-word").textContent = maskedHint(item.text);
+    $("peek-word").textContent = maskedHint(item.text, item.lang);
     peekBtn.classList.remove("revealed");
     $("peek-hint").lastChild.textContent = session.mode === "revise"
       ? "溫書：按住睇答案，記住再放手默一次"
@@ -1419,7 +1915,12 @@
   /* ---------------- marking ---------------- */
   function finishToMarking(){
     stopSpeaking(); releaseWakeLock();
-    session.marks = session.items.map(function(){ return null; });
+    session.marks = session.items.map(function(it){
+      // spelling result pre-fills marking; parent can still change it
+      if (it.spellCountedWrong) return false;
+      if (it.spellAttempts > 0) return it.spellSolved;
+      return null;
+    });
     renderMarking();
     showScreen("marking");
     $("marking-title").focus();
@@ -1433,6 +1934,16 @@
       var num = document.createElement("span"); num.className = "mark-num"; num.textContent = i+1;
       var word = document.createElement("div"); word.className = "mark-word";
       word.appendChild(document.createTextNode(item.text));
+      if (item.spellAttempts > 0 || item.hintsUsed > 0 || item.spellCountedWrong){
+        var sp = document.createElement("span"); sp.className = "peeked";
+        sp.textContent = "串字練習：" +
+          (item.isRetry ? "重練題 · " : "") +
+          "試咗 " + item.spellAttempts + " 次" +
+          (item.hintsUsed ? " · 用咗 " + item.hintsUsed + " 次提示" : "") +
+          (item.spellCountedWrong ? " · 錯兩次／放棄，已顯示答案"
+            : item.spellSolved ? " · 最後串啱" : " · 未串啱");
+        word.appendChild(sp);
+      }
       if (item.peek && session.mode !== "revise"){
         var pk = document.createElement("span"); pk.className = "peeked";
         pk.textContent = "默書時偷看咗 " + item.peek + " 次";
@@ -1500,10 +2011,15 @@
     // update wrong bank: add wrong, remove now-correct
     var bankMap = {};
     wrongBank.forEach(function(w){ bankMap[bankKey(w)] = w; });
+    var wrongKeys = {};
+    session.items.forEach(function(item, i){
+      if (session.marks[i] === false || item.spellWrong) wrongKeys[bankKey(item)] = true;
+    });
     session.items.forEach(function(item, i){
       var k = bankKey(item);
-      if (session.marks[i] === false) bankMap[k] = { text:item.text, lang:item.lang };
-      else delete bankMap[k];
+      if (session.marks[i] === false || item.spellWrong)
+        bankMap[k] = { text:item.text, lang:item.lang };
+      else if (!wrongKeys[k]) delete bankMap[k];
     });
     wrongBank = Object.keys(bankMap).map(function(k){ return bankMap[k]; });
     saveBank(); renderBank();
@@ -1520,7 +2036,13 @@
       (wrongItems.length ? " · 答錯 " + wrongItems.length + " 題，已入錯題庫" : "") +
       (session.mode === "revise" ? " · 溫書模式"
         : peeks ? " · 默書時偷看咗 " + peeks + " 次" : " · 全程冇偷看") +
-      (session.shuffled ? " · 今次係打亂次序" : "");
+      (session.shuffled ? " · 今次係打亂次序" : "") +
+      (function(){
+        var att = session.items.reduce(function(n,it){ return n + it.spellAttempts; }, 0);
+        var hints = session.items.reduce(function(n,it){ return n + it.hintsUsed; }, 0);
+        return att ? " · 串字練習共試 " + att + " 次" +
+          (hints ? "、用咗 " + hints + " 次提示" : "") : "";
+      })();
     $("score-box").classList.remove("hidden");
     $("complete-btn").classList.add("hidden");
     var retry = $("retry-wrong-btn");
@@ -1544,7 +2066,6 @@
   $("home-btn").addEventListener("click", function(){
     stopSpeaking(); releaseWakeLock(); showScreen("setup");
   });
-
 
   /* cloud sync bridge (Firebase module below) */
   window.__dictState = function(){
@@ -1593,7 +2114,6 @@
   }
 })();
 </script>
-
 <script type="module">
   const firebaseConfig = {
     apiKey: "AIzaSyCanvj4YN4pK9rqrwDBNQxh8moEpCKnE_s",
